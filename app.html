@@ -1,0 +1,1418 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SparkJournal - Premier Trading Journal</title>
+    <meta name="description" content="SparkJournal - Professional trading journal for tracking trades, analytics and performance.">
+    <link rel="icon" type="image/png" href="favicon.png">
+
+    <!-- DNS prefetch for external CDNs -->
+    <link rel="dns-prefetch" href="https://fonts.googleapis.com">
+    <link rel="dns-prefetch" href="https://cdn.jsdelivr.net">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <!-- Non-blocking Google Fonts: preload as style, switch onload -->
+    <link rel="preload" as="style"
+          href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+          onload="this.onload=null;this.rel='stylesheet'">
+    <noscript>
+        <link rel="stylesheet"
+              href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+    </noscript>
+
+    <!-- Critical CSS first -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="dark-mode">
+    <!-- Mobile Header -->
+    <div class="mobile-header">
+        <button class="menu-toggle" id="menu-toggle" aria-label="Toggle Menu">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <line x1="3" y1="12" x2="21" y2="12"></line>
+                <line x1="3" y1="6" x2="21" y2="6"></line>
+                <line x1="3" y1="18" x2="21" y2="18"></line>
+            </svg>
+        </button>
+        <div class="logo">
+            <img src="logo.png" alt="SparkJournal Logo">
+            <span>SparkJournal</span>
+        </div>
+        <button class="mobile-user-btn" id="mobile-user-btn" onclick="navigateToPage('settings')" title="User Profile & Settings">
+            <div class="user-avatar header-avatar" id="mobile-user-avatar">U</div>
+        </button>
+    </div>
+
+    <!-- Sidebar Overlay for Mobile Navigation -->
+    <div class="sidebar-overlay" id="sidebar-overlay"></div>
+
+    <!-- Sidebar Navigation -->
+    <div class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <div class="logo">
+                <img src="logo.png" alt="SparkJournal Logo">
+                <span>SparkJournal</span>
+            </div>
+            <button class="close-sidebar-btn" id="close-sidebar-btn" aria-label="Close Menu" title="Close Menu">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <line x1="18" y1="6" x2="6" y2="18"></line>
+                    <line x1="6" y1="6" x2="18" y2="18"></line>
+                </svg>
+            </button>
+        </div>
+
+        <div class="user-welcome" id="user-welcome" onclick="navigateToPage('settings')" title="View Profile & Settings">
+            <div class="user-avatar" id="user-avatar">U</div>
+            <div class="user-info">
+                <div class="user-greeting">Welcome Back</div>
+                <div class="user-name" id="user-name">User</div>
+            </div>
+            <button class="logout-btn" onclick="handleLogout(event)" title="Logout">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+                    <polyline points="16 17 21 12 16 7"></polyline>
+                    <line x1="21" y1="12" x2="9" y2="12"></line>
+                </svg>
+            </button>
+        </div>
+
+        <nav class="nav-menu">
+            <a href="#home" class="nav-item active" data-page="home">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+                    <polyline points="9 22 9 12 15 12 15 22"></polyline>
+                </svg>
+                <span>Home</span>
+            </a>
+            <a href="#journal" class="nav-item" data-page="journal">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path>
+                    <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path>
+                </svg>
+                <span>Trading Journal</span>
+            </a>
+            <a href="#analytics" class="nav-item" data-page="analytics">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <line x1="12" y1="20" x2="12" y2="10"></line>
+                    <line x1="18" y1="20" x2="18" y2="4"></line>
+                    <line x1="6" y1="20" x2="6" y2="16"></line>
+                </svg>
+                <span>Analytics</span>
+            </a>
+            <a href="#reports" class="nav-item" data-page="reports">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                    <polyline points="14 2 14 8 20 8"></polyline>
+                    <line x1="16" y1="13" x2="8" y2="13"></line>
+                    <line x1="16" y1="17" x2="8" y2="17"></line>
+                    <polyline points="10 9 9 9 8 9"></polyline>
+                </svg>
+                <span>Reports</span>
+            </a>
+            <a href="#annual-review" class="nav-item" data-page="annual-review">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                    <line x1="16" y1="2" x2="16" y2="6"></line>
+                    <line x1="8" y1="2" x2="8" y2="6"></line>
+                    <line x1="3" y1="10" x2="21" y2="10"></line>
+                    <path d="M8 14h.01"></path>
+                    <path d="M12 14h.01"></path>
+                    <path d="M16 14h.01"></path>
+                    <path d="M8 18h.01"></path>
+                    <path d="M12 18h.01"></path>
+                    <path d="M16 18h.01"></path>
+                </svg>
+                <span>Annual Review</span>
+            </a>
+            <a href="#diary" class="nav-item" data-page="diary">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+                    <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+                    <line x1="12" y1="6" x2="12" y2="10"></line>
+                    <line x1="12" y1="14" x2="12" y2="18"></line>
+                </svg>
+                <span>Diary</span>
+            </a>
+            <a href="#captured-diary" class="nav-item" data-page="captured-diary">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+                    <circle cx="8.5" cy="8.5" r="1.5"></circle>
+                    <polyline points="21 15 16 10 5 21"></polyline>
+                </svg>
+                <span>Captured Diary</span>
+            </a>
+            <a href="#favorites" class="nav-item" data-page="favorites">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+                </svg>
+                <span>Favorites</span>
+            </a>
+            <a href="#settings" class="nav-item" data-page="settings">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="12" cy="12" r="3"></circle>
+                    <path
+                        d="M12 1v6m0 6v6m5.2-14.8l-4.2 4.2m-2 2l-4.2 4.2M23 12h-6m-6 0H1m14.8 5.2l-4.2-4.2m-2-2l-4.2-4.2">
+                    </path>
+                </svg>
+                <span>Settings</span>
+            </a>
+
+            <a href="#about" class="nav-item" data-page="about">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <line x1="12" y1="16" x2="12" y2="12"></line>
+                    <line x1="12" y1="8" x2="12.01" y2="8"></line>
+                </svg>
+                <span>About</span>
+            </a>
+        </nav>
+    </div>
+
+    <!-- Sidebar Overlay -->
+    <div class="sidebar-overlay" id="sidebar-overlay"></div>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <!-- Home Page -->
+        <div id="page-home" class="page active">
+            <div class="hero-section">
+                <div class="hero-badge">⚡ PREMIER TRADING JOURNAL</div>
+                <h1 class="hero-title">Track, Analyze, and Master Your Trading</h1>
+                <p class="hero-subtitle">A professional trading journal to help you become a disciplined, profitable trader through data-driven performance analytics.</p>
+                <div class="hero-actions">
+                    <button class="cta-button primary" onclick="navigateToPage('journal')">
+                        Start Journaling
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <line x1="5" y1="12" x2="19" y2="12"></line>
+                            <polyline points="12 5 19 12 12 19"></polyline>
+                        </svg>
+                    </button>
+                    <button class="cta-button secondary" onclick="navigateToPage('analytics')">
+                        View Analytics
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <line x1="12" y1="20" x2="12" y2="10"></line>
+                            <line x1="18" y1="20" x2="18" y2="4"></line>
+                            <line x1="6" y1="20" x2="6" y2="16"></line>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Quick Jump Section -->
+            <div class="quick-jump-section">
+                <h3 class="section-title">Quick Navigation</h3>
+                <div class="quick-jump-grid">
+                    <div class="quick-card" onclick="navigateToPage('journal')">
+                        <div class="quick-icon journal">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path>
+                                <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path>
+                            </svg>
+                        </div>
+                        <h4>Trading Journal</h4>
+                        <p>Log & manage your trades</p>
+                    </div>
+
+                    <div class="quick-card" onclick="navigateToPage('analytics')">
+                        <div class="quick-icon analytics">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <line x1="12" y1="20" x2="12" y2="10"></line>
+                                <line x1="18" y1="20" x2="18" y2="4"></line>
+                                <line x1="6" y1="20" x2="6" y2="16"></line>
+                            </svg>
+                        </div>
+                        <h4>Analytics</h4>
+                        <p>Equity curve & win rate</p>
+                    </div>
+
+                    <div class="quick-card" onclick="navigateToPage('annual-review')">
+                        <div class="quick-icon annual">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                                <line x1="16" y1="2" x2="16" y2="6"></line>
+                                <line x1="8" y1="2" x2="8" y2="6"></line>
+                                <line x1="3" y1="10" x2="21" y2="10"></line>
+                            </svg>
+                        </div>
+                        <h4>Annual Review</h4>
+                        <p>Yearly performance overview</p>
+                    </div>
+
+                    <div class="quick-card" onclick="navigateToPage('diary')">
+                        <div class="quick-icon diary">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+                                <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+                            </svg>
+                        </div>
+                        <h4>Trading Diary</h4>
+                        <p>Psychology & market notes</p>
+                    </div>
+
+                    <div class="quick-card" onclick="navigateToPage('captured-diary')">
+                        <div class="quick-icon captured">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+                                <circle cx="8.5" cy="8.5" r="1.5"></circle>
+                                <polyline points="21 15 16 10 5 21"></polyline>
+                            </svg>
+                        </div>
+                        <h4>Captured Diary</h4>
+                        <p>Trade screenshots vault</p>
+                    </div>
+
+                    <div class="quick-card" onclick="navigateToPage('reports')">
+                        <div class="quick-icon reports">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                                <polyline points="14 2 14 8 20 8"></polyline>
+                            </svg>
+                        </div>
+                        <h4>Reports</h4>
+                        <p>Export CSV, PDF & backup</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon blue">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path>
+                            <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path>
+                        </svg>
+                    </div>
+                    <h3>Easy Trade Logging</h3>
+                    <p>Log trades with entry, exit, position size, session, and strategies in seconds.</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon green">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <line x1="12" y1="20" x2="12" y2="10"></line>
+                            <line x1="18" y1="20" x2="18" y2="4"></line>
+                            <line x1="6" y1="20" x2="6" y2="16"></line>
+                        </svg>
+                    </div>
+                    <h3>Advanced Analytics</h3>
+                    <p>Track your win rate, profit factor, equity curve, and performance by session & day.</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon purple">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                            <polyline points="7 10 12 15 17 10"></polyline>
+                            <line x1="12" y1="15" x2="12" y2="3"></line>
+                        </svg>
+                    </div>
+                    <h3>Comprehensive Reports</h3>
+                    <p>Export your data anytime as CSV or PDF reports for deep offline performance reviews.</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon orange">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                            <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                        </svg>
+                    </div>
+                    <h3>100% Secure & Private</h3>
+                    <p>All your trading records are stored safely with local encryption and cloud sync options.</p>
+                </div>
+            </div>
+
+            <div class="tip-of-day">
+                <div class="tip-icon">💡</div>
+                <div class="tip-content">
+                    <h4>Tip of the Day</h4>
+                    <p id="daily-tip">Consistency is key - journal every trade, even the small ones. Patterns emerge from complete data.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Trading Journal Page -->
+        <div id="page-journal" class="page">
+            <div class="section-banner journal-banner">
+                <div class="banner-content">
+                    <h2>Trading Journal</h2>
+                    <p>Log trades, record strategies, and manage your trade history cleanly.</p>
+                </div>
+                <button class="btn-secondary" onclick="exportToCSV()">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                        <polyline points="7 10 12 15 17 10"></polyline>
+                        <line x1="12" y1="15" x2="12" y2="3"></line>
+                    </svg>
+                    Export CSV
+                </button>
+            </div>
+
+            <div class="trade-form-card">
+                <h3>Add New Trade</h3>
+                <form id="trade-form">
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="trade-date">Date</label>
+                            <input type="date" id="trade-date" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="trade-symbol">Symbol / Pair</label>
+                            <input type="text" id="trade-symbol" placeholder="e.g., EURUSD, AAPL" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="trade-direction">Direction</label>
+                            <select id="trade-direction" required>
+                                <option value="buy">Buy / Long</option>
+                                <option value="sell">Sell / Short</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="trade-size">Lot Size</label>
+                            <input type="number" id="trade-size" step="0.01" placeholder="1.00" value="1.00">
+                        </div>
+                        <div class="form-group">
+                            <label for="trade-positions">Positions</label>
+                            <input type="number" id="trade-positions" step="1" placeholder="1" value="1" min="1">
+                        </div>
+                        <div class="form-group">
+                            <label for="trade-pnl">Total P/L</label>
+                            <input type="number" id="trade-pnl" step="0.01" placeholder="0.00">
+                        </div>
+                        <div class="form-group">
+                            <label for="trade-session">Trading Session</label>
+                            <select id="trade-session">
+                                <option value="">Select Session...</option>
+                                <option value="asian-session">Asian Session</option>
+                                <option value="london-session">London Session</option>
+                                <option value="new-york-session">New York Session</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="trade-tags">Strategy / Tag</label>
+                            <input type="text" id="trade-tags" placeholder="e.g., Breakout, Scalping, Swing">
+                        </div>
+                        <div class="form-group full-width">
+                            <label for="trade-notes">Notes & Reflection</label>
+                            <textarea id="trade-notes" rows="2" placeholder="Write setup details, market context, or emotions..."></textarea>
+                        </div>
+                    </div>
+                    <div class="form-actions">
+                        <button type="submit" class="btn-primary">Add Trade</button>
+                        <button type="button" class="btn-secondary" onclick="resetForm()">Clear</button>
+                    </div>
+                </form>
+            </div>
+
+            <div class="trades-table-card">
+                <div class="table-header">
+                    <h3>Trade History</h3>
+                    <div class="table-actions">
+                        <input type="text" id="search-trades" class="search-input" placeholder="Search by symbol, tags, or notes...">
+                        <select id="filter-result" class="filter-select" onchange="filterTrades()">
+                            <option value="all">All Results</option>
+                            <option value="win">Wins Only</option>
+                            <option value="loss">Losses Only</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="table-container">
+                    <table id="trades-table">
+                        <thead>
+                            <tr>
+                                <th>Date</th>
+                                <th>Symbol</th>
+                                <th>Direction</th>
+                                <th>Lot Size</th>
+                                <th>Session</th>
+                                <th>P/L</th>
+                                <th>Strategy</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="trades-tbody">
+                            <tr class="empty-state">
+                                <td colspan="8">
+                                    <div class="empty-message">
+                                        <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                            <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path>
+                                            <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path>
+                                        </svg>
+                                        <p>No trades logged yet. Fill out the form above to add your first trade!</p>
+                                    </div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- Analytics Page -->
+        <div id="page-analytics" class="page">
+            <div class="section-banner analytics-banner">
+                <div class="banner-content">
+                    <h2>Analytics Dashboard</h2>
+                    <p>Detailed breakdown of win rate, P/L distribution, equity growth, and trading sessions.</p>
+                </div>
+                <button class="btn-secondary" onclick="toggleSymbolStats()">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="12" y1="20" x2="12" y2="10"></line>
+                        <line x1="18" y1="20" x2="18" y2="4"></line>
+                        <line x1="6" y1="20" x2="6" y2="16"></line>
+                    </svg>
+                    Symbol Stats
+                </button>
+            </div>
+
+            <div id="symbol-stats-panel" class="symbol-stats-panel" style="display: none;">
+                <h3>Performance by Symbol</h3>
+                <div id="symbol-stats-content" class="symbol-stats-content"></div>
+            </div>
+
+            <!-- Analytics Mode Toggle Bar -->
+            <div class="analytics-mode-bar" id="analytics-mode-bar">
+                <div class="analytics-mode-info">
+                    <span class="analytics-mode-icon" id="analytics-mode-icon">
+                        <!-- Sun icon for Daily -->
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                            <circle cx="12" cy="12" r="5"></circle>
+                            <line x1="12" y1="1" x2="12" y2="3"></line>
+                            <line x1="12" y1="21" x2="12" y2="23"></line>
+                            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                            <line x1="1" y1="12" x2="3" y2="12"></line>
+                            <line x1="21" y1="12" x2="23" y2="12"></line>
+                            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                        </svg>
+                    </span>
+                    <span class="analytics-mode-label" id="analytics-mode-label">Daily Analytics</span>
+                    <span class="analytics-mode-date" id="analytics-mode-date">No day selected — showing today</span>
+                </div>
+                <button class="analytics-toggle-btn" id="analytics-toggle-btn" onclick="toggleAnalyticsMode()">
+                    <span class="toggle-btn-daily-text">Daily</span>
+                    <span class="toggle-pill" id="toggle-pill"></span>
+                    <span class="toggle-btn-monthly-text">Monthly</span>
+                </button>
+            </div>
+
+            <div class="stats-grid">
+                <!-- 1. Total Wins -->
+                <div class="stat-card glass-card glass-total-wins">
+                    <div class="stat-label">Total Wins</div>
+                    <div class="stat-value positive" id="stat-total-wins">$0.00</div>
+                    <div class="stat-change" id="stat-total-wins-count">0 winning trades</div>
+                </div>
+
+                <!-- 2. Total P/L -->
+                <div class="stat-card glass-card glass-total-pnl">
+                    <div class="stat-label">Total P/L</div>
+                    <div class="stat-value" id="stat-pnl">$0.00</div>
+                    <div class="stat-change" id="stat-pnl-change">--</div>
+                </div>
+
+                <!-- 3. Total Losses -->
+                <div class="stat-card glass-card glass-total-losses">
+                    <div class="stat-label">Total Losses</div>
+                    <div class="stat-value negative" id="stat-total-losses">$0.00</div>
+                    <div class="stat-change" id="stat-total-losses-count">0 losing trades</div>
+                    <div class="stat-wins-inline" id="stat-wins-inline">
+                        <span class="stat-wins-inline-label">Wins:</span>
+                        <span class="stat-wins-inline-value" id="stat-wins-inline-value">$0.00</span>
+                    </div>
+                </div>
+
+                <!-- 4. Win Rate -->
+                <div class="stat-card glass-card glass-winrate">
+                    <div class="stat-label">Win Rate</div>
+                    <div class="stat-value" id="stat-winrate">0%</div>
+                    <div class="stat-change" id="stat-winrate-detail">0 wins / 0 losses</div>
+                </div>
+
+                <!-- 5. Total Trades -->
+                <div class="stat-card glass-card glass-trades">
+                    <div class="stat-label">Total Trades</div>
+                    <div class="stat-value" id="stat-total">0</div>
+                    <div class="stat-change" id="stat-total-detail">Total executed trades</div>
+                </div>
+
+                <!-- 6. Best Trade -->
+                <div class="stat-card glass-card glass-best">
+                    <div class="stat-label">Best Trade</div>
+                    <div class="stat-value positive" id="stat-best">$0.00</div>
+                    <div class="stat-change" id="stat-best-detail">Highest single win</div>
+                </div>
+
+                <!-- 7. Worst Trade -->
+                <div class="stat-card glass-card glass-worst">
+                    <div class="stat-label">Worst Trade</div>
+                    <div class="stat-value negative" id="stat-worst">$0.00</div>
+                    <div class="stat-change" id="stat-worst-detail">Largest single loss</div>
+                </div>
+
+                <!-- 8. Best Strategy -->
+                <div class="stat-card glass-card glass-best-strategy best-strategy-card">
+                    <div class="stat-label">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display: inline-block; vertical-align: middle; margin-right: 4px;">
+                            <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"></path>
+                            <path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"></path>
+                            <path d="M4 22h16"></path>
+                            <path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"></path>
+                            <path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"></path>
+                            <path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"></path>
+                        </svg>
+                        Best Strategy
+                    </div>
+                    <div class="stat-value" id="stat-pf">N/A</div>
+                    <div class="stat-change" id="stat-pf-detail">--</div>
+                </div>
+            </div>
+
+            <div class="calendar-section">
+                <div class="calendar-header">
+                    <div class="calendar-title-group">
+                        <button class="calendar-nav-btn" onclick="changeMonth(-1)" title="Previous Month">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <polyline points="15 18 9 12 15 6"></polyline>
+                            </svg>
+                        </button>
+                        <div class="picker-container">
+                            <h3 id="calendar-month-year" class="calendar-clickable-title" onclick="toggleDatePicker(event)">February 2026</h3>
+                            <div class="date-picker-dropdown" id="date-picker-dropdown" style="display: none;">
+                                <div class="date-picker-content">
+                                    <label>Year</label>
+                                    <select id="year-select" onchange="updateCalendarFromPicker()"></select>
+                                    <label>Month</label>
+                                    <select id="month-select" onchange="updateCalendarFromPicker()">
+                                        <option value="0">January</option>
+                                        <option value="1">February</option>
+                                        <option value="2">March</option>
+                                        <option value="3">April</option>
+                                        <option value="4">May</option>
+                                        <option value="5">June</option>
+                                        <option value="6">July</option>
+                                        <option value="7">August</option>
+                                        <option value="8">September</option>
+                                        <option value="9">October</option>
+                                        <option value="10">November</option>
+                                        <option value="11">December</option>
+                                    </select>
+                                    <button class="btn-primary" onclick="updateCalendarFromPicker()" style="margin-top: 0.5rem; width: 100%;">Go</button>
+                                </div>
+                            </div>
+                        </div>
+                        <button class="calendar-nav-btn" onclick="changeMonth(1)" title="Next Month">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <polyline points="9 18 15 12 9 6"></polyline>
+                            </svg>
+                        </button>
+                    </div>
+
+                    <div class="calendar-actions">
+                        <button class="btn-secondary" onclick="goToCurrentMonth()">This month</button>
+                    </div>
+                </div>
+
+                <div class="calendar-container">
+                    <div class="calendar-grid" id="trading-calendar"></div>
+                    <div class="calendar-summary-bar">
+                        <h4 class="summary-bar-title">Weekly Summaries</h4>
+                        <div class="week-summary" id="week-summaries"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="charts-grid">
+                <div class="chart-card">
+                    <h3>Equity Curve</h3>
+                    <div class="chart-wrapper">
+                        <canvas id="equity-chart"></canvas>
+                    </div>
+                </div>
+                <div class="chart-card">
+                    <h3>Win Rate by Day of Week</h3>
+                    <div class="chart-wrapper">
+                        <canvas id="day-chart"></canvas>
+                    </div>
+                </div>
+                <div class="chart-card">
+                    <h3>Performance by Strategy</h3>
+                    <div class="chart-wrapper">
+                        <canvas id="strategy-chart"></canvas>
+                    </div>
+                </div>
+                <div class="chart-card">
+                    <h3>Performance by Session of Day</h3>
+                    <div class="chart-wrapper">
+                        <canvas id="time-chart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Reports Page -->
+        <div id="page-reports" class="page">
+            <div class="section-banner reports-banner">
+                <div class="banner-content">
+                    <h2>Reports & Export</h2>
+                    <p>Export your trade logs, download performance reports, or manage your backups.</p>
+                </div>
+            </div>
+
+            <div class="reports-grid">
+                <div class="report-card">
+                    <div class="report-icon">
+                        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                            <polyline points="14 2 14 8 20 8"></polyline>
+                        </svg>
+                    </div>
+                    <h3>Trading Journal CSV</h3>
+                    <p>Export all your trades as a CSV spreadsheet for Excel or Google Sheets.</p>
+                    <button class="btn-slate" onclick="exportToCSV()">Download CSV</button>
+                </div>
+
+                <div class="report-card">
+                    <div class="report-icon">
+                        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                            <polyline points="14 2 14 8 20 8"></polyline>
+                            <line x1="16" y1="13" x2="8" y2="13"></line>
+                            <line x1="16" y1="17" x2="8" y2="17"></line>
+                        </svg>
+                    </div>
+                    <h3>Performance Report PDF</h3>
+                    <p>Generate a PDF report featuring key performance metrics and stats.</p>
+                    <button class="btn-primary" onclick="exportToPDF()">Download PDF</button>
+                </div>
+
+                <div class="report-card">
+                    <div class="report-icon">
+                        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polyline points="16 16 12 12 8 16"></polyline>
+                            <line x1="12" y1="12" x2="12" y2="21"></line>
+                            <path d="M20.39 18.39A5 5 0 0 0 18 9h-1.26A8 8 0 1 0 3 16.3"></path>
+                        </svg>
+                    </div>
+                    <h3>Backup All Data</h3>
+                    <p>Download a complete backup of your journal data in JSON format.</p>
+                    <button class="btn-violet" onclick="backupData()">Backup Data</button>
+                </div>
+
+                <div class="report-card">
+                    <div class="report-icon">
+                        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polyline points="16 16 12 12 8 16"></polyline>
+                            <line x1="12" y1="12" x2="12" y2="21"></line>
+                            <path d="M20.39 18.39A5 5 0 0 0 18 9h-1.26A8 8 0 1 0 3 16.3"></path>
+                            <polyline points="8 8 12 4 16 8"></polyline>
+                        </svg>
+                    </div>
+                    <h3>Restore Data</h3>
+                    <p>Import a previously saved backup file to restore your trading journal.</p>
+                    <input type="file" id="restore-file" accept=".json" style="display: none;" onchange="restoreData(event)">
+                    <button class="btn-emerald" onclick="document.getElementById('restore-file').click()">Restore Backup</button>
+                </div>
+
+                <div class="report-card">
+                    <div class="report-icon">
+                        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                            <polyline points="14 2 14 8 20 8"></polyline>
+                            <line x1="12" y1="18" x2="12" y2="12"></line>
+                            <line x1="9" y1="15" x2="15" y2="15"></line>
+                        </svg>
+                    </div>
+                    <h3>Import CSV</h3>
+                    <p>Import trades directly from a CSV file into your trading journal.</p>
+                    <input type="file" id="import-csv-file" accept=".csv" style="display: none;" onchange="importFromCSV(event)">
+                    <button class="btn-slate" onclick="document.getElementById('import-csv-file').click()">Import CSV</button>
+                </div>
+            </div>
+
+            <div class="report-summary">
+                <h3>Quick Summary</h3>
+                <div class="summary-content" id="report-summary">
+                    <p>Loading summary...</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Annual Review Page -->
+        <div id="page-annual-review" class="page">
+            <div class="section-banner annual-banner">
+                <div class="banner-content">
+                    <h2>Annual Review</h2>
+                    <p>Track your yearly progress, monthly profit breakdown, and strategy consistency.</p>
+                </div>
+                <div class="year-selector">
+                    <button class="year-nav-btn" onclick="changeAnnualYear(-1)" title="Previous Year">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polyline points="15 18 9 12 15 6"></polyline>
+                        </svg>
+                    </button>
+                    <select id="annual-year-select" onchange="updateAnnualReport()"></select>
+                    <button class="year-nav-btn" onclick="changeAnnualYear(1)" title="Next Year">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polyline points="9 18 15 12 9 6"></polyline>
+                        </svg>
+                    </button>
+                    <button class="btn-secondary" onclick="goToCurrentYear()">This Year</button>
+                </div>
+            </div>
+
+            <div class="annual-stats-grid">
+
+                <!-- 1. Total Wins — Emerald -->
+                <div class="stat-card glass-card glass-total-wins">
+                    <div class="stat-label">Total Wins</div>
+                    <div class="stat-value positive" id="annual-total-wins">$0.00</div>
+                    <div class="stat-change" id="annual-total-wins-count">0 winning trades</div>
+                </div>
+
+                <!-- 2. Total P/L — Cyan -->
+                <div class="stat-card glass-card glass-total-pnl">
+                    <div class="stat-label">Total P/L</div>
+                    <div class="stat-value" id="annual-pnl">$0.00</div>
+                    <div class="stat-change" id="annual-pnl-change">--</div>
+                </div>
+
+                <!-- 3. Total Losses — Crimson -->
+                <div class="stat-card glass-card glass-total-losses">
+                    <div class="stat-label">Total Losses</div>
+                    <div class="stat-value negative" id="annual-total-losses">$0.00</div>
+                    <div class="stat-change" id="annual-total-losses-count">0 losing trades</div>
+                </div>
+
+                <!-- 4. Win Rate — Violet -->
+                <div class="stat-card glass-card glass-winrate">
+                    <div class="stat-label">Win Rate</div>
+                    <div class="stat-value" id="annual-winrate">0%</div>
+                    <div class="stat-change" id="annual-winrate-detail">0 wins / 0 losses</div>
+                </div>
+
+                <!-- 5. Total Trades — Blue -->
+                <div class="stat-card glass-card glass-trades">
+                    <div class="stat-label">Total Trades</div>
+                    <div class="stat-value" id="annual-total">0</div>
+                    <div class="stat-change" id="annual-total-detail">trades this year</div>
+                </div>
+
+                <!-- 6. Best Month — Teal -->
+                <div class="stat-card glass-card glass-best">
+                    <div class="stat-label">Best Month</div>
+                    <div class="stat-value positive" id="annual-best-month">--</div>
+                    <div class="stat-change" id="annual-best-month-pnl">$0.00</div>
+                </div>
+
+                <!-- 7. Worst Month — Amber -->
+                <div class="stat-card glass-card glass-worst">
+                    <div class="stat-label">Worst Month</div>
+                    <div class="stat-value negative" id="annual-worst-month">--</div>
+                    <div class="stat-change" id="annual-worst-month-pnl">$0.00</div>
+                </div>
+
+                <!-- 8. Best Strategy — Gold -->
+                <div class="stat-card glass-card glass-best-strategy best-strategy-card">
+                    <div class="stat-label">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display: inline-block; vertical-align: middle; margin-right: 4px;">
+                            <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"></path>
+                            <path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"></path>
+                            <path d="M4 22h16"></path>
+                            <path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"></path>
+                            <path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"></path>
+                            <path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"></path>
+                        </svg>
+                        Best Strategy
+                    </div>
+                    <div class="stat-value" id="annual-best-strategy">N/A</div>
+                    <div class="stat-change" id="annual-best-strategy-detail">--</div>
+                </div>
+
+            </div>
+
+
+            <div class="annual-calendar-section">
+                <h3>Monthly Performance Overview</h3>
+                <div class="annual-calendar-grid" id="annual-calendar"></div>
+            </div>
+
+            <div class="annual-charts-grid">
+                <div class="chart-card">
+                    <h3>Monthly P/L Breakdown</h3>
+                    <div class="chart-wrapper">
+                        <canvas id="annual-monthly-chart"></canvas>
+                    </div>
+                </div>
+                <div class="chart-card">
+                    <h3>Cumulative Performance</h3>
+                    <div class="chart-wrapper">
+                        <canvas id="annual-cumulative-chart"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <div class="annual-export-section">
+                <h3>Export Annual Review</h3>
+                <div class="export-buttons">
+                    <button class="btn-primary" onclick="exportAnnualPDF()">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                            <polyline points="14 2 14 8 20 8"></polyline>
+                            <line x1="16" y1="13" x2="8" y2="13"></line>
+                            <line x1="16" y1="17" x2="8" y2="17"></line>
+                        </svg>
+                        Download Annual PDF Review
+                    </button>
+                    <button class="btn-secondary" onclick="exportAnnualCSV()">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                            <polyline points="14 2 14 8 20 8"></polyline>
+                        </svg>
+                        Export Year CSV
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Diary Page -->
+        <div id="page-diary" class="page">
+            <div class="section-banner diary-banner">
+                <div class="banner-content">
+                    <h2>Trading Diary</h2>
+                    <p>Document daily market thoughts, trading psychology, and reflections.</p>
+                </div>
+                <div class="diary-controls">
+                    <button class="btn-secondary" onclick="goToDiaryToday()">Today</button>
+                </div>
+            </div>
+
+            <div class="diary-calendar-section">
+                <div class="diary-calendar-header">
+                    <div class="diary-calendar-title-group">
+                        <button class="calendar-nav-btn" onclick="changeDiaryMonth(-1)">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <polyline points="15 18 9 12 15 6"></polyline>
+                            </svg>
+                        </button>
+                        <div class="picker-container">
+                            <h3 id="diary-month-year" class="calendar-clickable-title" onclick="toggleDiaryDatePicker(event)">February 2026</h3>
+                            <div id="diary-date-picker-dropdown" class="date-picker-dropdown" style="display: none;">
+                                <div class="date-picker-content">
+                                    <label>Year</label>
+                                    <select id="diary-year-select" onchange="updateDiaryFromPicker()"></select>
+                                    <label>Month</label>
+                                    <select id="diary-month-select" onchange="updateDiaryFromPicker()">
+                                        <option value="0">January</option>
+                                        <option value="1">February</option>
+                                        <option value="2">March</option>
+                                        <option value="3">April</option>
+                                        <option value="4">May</option>
+                                        <option value="5">June</option>
+                                        <option value="6">July</option>
+                                        <option value="7">August</option>
+                                        <option value="8">September</option>
+                                        <option value="9">October</option>
+                                        <option value="10">November</option>
+                                        <option value="11">December</option>
+                                    </select>
+                                    <button class="btn-primary" onclick="updateDiaryFromPicker()" style="margin-top: 0.5rem; width: 100%;">Go</button>
+                                </div>
+                            </div>
+                        </div>
+                        <button class="calendar-nav-btn" onclick="changeDiaryMonth(1)">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <polyline points="9 18 15 12 9 6"></polyline>
+                            </svg>
+                        </button>
+                    </div>
+
+                    <div class="calendar-actions">
+                        <button class="btn-secondary" onclick="goToDiaryToday()">This month</button>
+                    </div>
+                </div>
+
+                <div class="diary-calendar-grid" id="diary-calendar-grid"></div>
+            </div>
+
+            <div class="diary-entry-section" id="diary-entry-section" style="display: none;">
+                <div class="diary-entry-header">
+                    <h3 id="diary-entry-date">Select a date</h3>
+                    <button class="btn-secondary" onclick="closeDiaryEntry()">Close</button>
+                </div>
+                <div class="diary-entry-content">
+                    <textarea id="diary-entry-text" placeholder="Write your thoughts, reflections, or notes for this day..."></textarea>
+                    <div class="diary-entry-actions">
+                        <button class="btn-primary" onclick="saveDiaryEntry()">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"></path>
+                                <polyline points="17 21 17 13 7 13 7 21"></polyline>
+                                <polyline points="7 3 7 8 15 8"></polyline>
+                            </svg>
+                            Save Entry
+                        </button>
+                        <button class="btn-danger" onclick="deleteDiaryEntry()" id="delete-diary-btn" style="display: none;">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <polyline points="3 6 5 6 21 6"></polyline>
+                                <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+                            </svg>
+                            Delete Entry
+                        </button>
+                    </div>
+                    <div class="diary-entry-meta" id="diary-entry-meta"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Captured Diary Page -->
+        <div id="page-captured-diary" class="page">
+            <div class="section-banner captured-diary-banner">
+                <div class="banner-content">
+                    <h2>Captured Diary</h2>
+                    <p>Visual library of chart screenshots, setups, and trade snapshots.</p>
+                </div>
+                <button class="btn-primary" onclick="openUploadModal()">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="12" y1="5" x2="12" y2="19"></line>
+                        <line x1="5" y1="12" x2="19" y2="12"></line>
+                    </svg>
+                    Add Screenshot
+                </button>
+            </div>
+            <div class="captured-diary-controls">
+                <input type="text" id="captured-diary-search" class="search-input" placeholder="Search title, caption, tags..." oninput="filterCapturedDiary()">
+                <select id="captured-diary-filter-time" class="filter-select" onchange="filterCapturedDiary()">
+                    <option value="all">All Time</option>
+                    <option value="today">Today</option>
+                    <option value="week">This Week</option>
+                    <option value="month">This Month</option>
+                </select>
+                <select id="captured-diary-filter-category" class="filter-select" onchange="filterCapturedDiary()">
+                    <option value="all">All Categories</option>
+                    <option value="Trading">Trading</option>
+                    <option value="Programming">Programming</option>
+                    <option value="Work">Work</option>
+                    <option value="Personal">Personal</option>
+                    <option value="Design">Design</option>
+                    <option value="Other">Other</option>
+                </select>
+            </div>
+            <div class="captured-diary-grid" id="captured-diary-grid">
+                <!-- Cards injected here -->
+            </div>
+        </div>
+
+        <!-- Favorites Page -->
+        <div id="page-favorites" class="page">
+            <div class="section-banner favorites-banner">
+                <div class="banner-content">
+                    <h2>Favorites</h2>
+                    <p>Your saved collection of key screenshots and trade setups.</p>
+                </div>
+            </div>
+            <div class="captured-diary-grid" id="favorites-grid">
+                <!-- Favorited Cards injected here -->
+            </div>
+        </div>
+
+        <!-- Settings Page -->
+        <div id="page-settings" class="page">
+            <div class="settings-container">
+                <!-- Page Header -->
+                <div class="settings-header">
+                    <h2>Settings</h2>
+                    <p>Manage your profile, account and security.</p>
+                </div>
+
+                <!-- 1. Profile Picture Card -->
+                <div class="settings-card profile-card">
+                    <div class="card-header">
+                        <h3>Profile</h3>
+                        <p>Manage your profile picture and avatar.</p>
+                    </div>
+
+                    <div id="profile-feedback" class="feedback-banner" style="display: none;"></div>
+
+                    <div class="profile-hero">
+                        <div class="avatar-large-container">
+                            <div class="avatar-large" id="settings-avatar-preview">
+                                <span id="settings-avatar-text">U</span>
+                            </div>
+                        </div>
+                        <div class="profile-hero-meta">
+                            <h4 id="settings-display-name">User</h4>
+                            <p id="settings-display-email">user@sparkjournal.app</p>
+                        </div>
+                        <div class="profile-hero-actions">
+                            <label for="profile-image-input" class="btn-primary btn-sm upload-btn">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                                    <polyline points="17 8 12 3 7 8"></polyline>
+                                    <line x1="12" y1="3" x2="12" y2="15"></line>
+                                </svg>
+                                Upload Photo
+                            </label>
+                            <input type="file" id="profile-image-input" accept="image/*" style="display: none;" onchange="handleProfileImageUpload(event)">
+
+                            <button type="button" class="btn-secondary btn-sm" onclick="toggleAvatarDrawer()">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <circle cx="12" cy="12" r="10"></circle>
+                                    <path d="M8 14s1.5 2 4 2 4-2 4-2"></path>
+                                    <line x1="9" y1="9" x2="9.01" y2="9"></line>
+                                    <line x1="15" y1="9" x2="15.01" y2="9"></line>
+                                </svg>
+                                Choose Avatar
+                            </button>
+
+                            <button type="button" class="btn-secondary btn-sm btn-destructive" id="remove-photo-btn" onclick="removeProfileImage()">
+                                Remove Photo
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Preset Avatar Selector -->
+                    <div class="preset-avatar-drawer" id="preset-avatar-drawer" style="display: none;">
+                        <div class="drawer-title">Choose an Avatar</div>
+                        <div class="preset-avatars-grid">
+                            <button type="button" class="preset-avatar-option active" data-avatar="default" onclick="selectPresetAvatar('default', event)" title="Initials Avatar">
+                                <span class="preset-icon">ABC</span>
+                                <span class="selected-check">✓</span>
+                            </button>
+                            <button type="button" class="preset-avatar-option" data-avatar="bull" onclick="selectPresetAvatar('bull', event)" title="Trading Bull">
+                                <span class="preset-icon">🐂</span>
+                                <span class="selected-check">✓</span>
+                            </button>
+                            <button type="button" class="preset-avatar-option" data-avatar="bear" onclick="selectPresetAvatar('bear', event)" title="Market Bear">
+                                <span class="preset-icon">🐻</span>
+                                <span class="selected-check">✓</span>
+                            </button>
+                            <button type="button" class="preset-avatar-option" data-avatar="rocket" onclick="selectPresetAvatar('rocket', event)" title="Rocket Trader">
+                                <span class="preset-icon">🚀</span>
+                                <span class="selected-check">✓</span>
+                            </button>
+                            <button type="button" class="preset-avatar-option" data-avatar="chart" onclick="selectPresetAvatar('chart', event)" title="Chart Analyst">
+                                <span class="preset-icon">📈</span>
+                                <span class="selected-check">✓</span>
+                            </button>
+                            <button type="button" class="preset-avatar-option" data-avatar="crown" onclick="selectPresetAvatar('crown', event)" title="Pro Trader">
+                                <span class="preset-icon">👑</span>
+                                <span class="selected-check">✓</span>
+                            </button>
+                            <button type="button" class="preset-avatar-option" data-avatar="diamond" onclick="selectPresetAvatar('diamond', event)" title="Diamond Hands">
+                                <span class="preset-icon">💎</span>
+                                <span class="selected-check">✓</span>
+                            </button>
+                            <button type="button" class="preset-avatar-option" data-avatar="trader" onclick="selectPresetAvatar('trader', event)" title="Spark Trader">
+                                <span class="preset-icon">⚡</span>
+                                <span class="selected-check">✓</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 2. Account Information Card -->
+                <div class="settings-card">
+                    <div class="card-header">
+                        <h3>Account Information</h3>
+                        <p>Manage your basic account details.</p>
+                    </div>
+
+                    <form id="profile-form" onsubmit="handleSaveProfile(event)">
+                        <div class="form-group">
+                            <label for="settings-display-name-input">Display Name</label>
+                            <input type="text" id="settings-display-name-input" required placeholder="Enter display name">
+                            <span class="field-hint">Name shown throughout SparkJournal header, sidebar, and profile.</span>
+                        </div>
+                        <div class="form-group">
+                            <label for="settings-username">Username</label>
+                            <input type="text" id="settings-username" readonly class="readonly-input">
+                            <span class="field-hint">Permanent account identifier used to log in (cannot be changed).</span>
+                        </div>
+                        <div class="form-group">
+                            <label for="settings-email">Email Address</label>
+                            <input type="email" id="settings-email" readonly class="readonly-input">
+                            <span class="field-hint">Account recovery identifier (cannot be changed).</span>
+                        </div>
+                        <div class="form-actions">
+                            <button type="submit" class="btn-primary" id="save-profile-btn">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <polyline points="20 6 9 17 4 12"></polyline>
+                                </svg>
+                                Save Display Name
+                            </button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- 3. Security & Password Card -->
+                <div class="settings-card">
+                    <div class="card-header">
+                        <h3>Security</h3>
+                        <p>Update your password and keep your account secure.</p>
+                    </div>
+
+                    <div id="password-feedback" class="feedback-banner" style="display: none;"></div>
+
+                    <form id="password-form" onsubmit="handleChangePassword(event)">
+                        <div class="form-group">
+                            <label for="current-password">Current Password</label>
+                            <div class="password-input-wrapper">
+                                <input type="password" id="current-password" required placeholder="Enter current password">
+                                <button type="button" class="password-toggle-btn" onclick="togglePasswordVisibility('current-password', this)" title="Toggle Visibility" aria-label="Toggle Visibility">
+                                    <svg class="eye-open" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+                                    <svg class="eye-closed" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display: none;"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"></path><line x1="1" y1="1" x2="23" y2="23"></line></svg>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="new-password">New Password</label>
+                            <div class="password-input-wrapper">
+                                <input type="password" id="new-password" required placeholder="Enter new password" oninput="checkPasswordStrength(this.value)">
+                                <button type="button" class="password-toggle-btn" onclick="togglePasswordVisibility('new-password', this)" title="Toggle Visibility" aria-label="Toggle Visibility">
+                                    <svg class="eye-open" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+                                    <svg class="eye-closed" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display: none;"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"></path><line x1="1" y1="1" x2="23" y2="23"></line></svg>
+                                </button>
+                            </div>
+                            <!-- Custom Password Strength Meter -->
+                            <div class="password-strength-container" id="password-strength-container" style="display: none;">
+                                <div class="strength-meter-label">
+                                    <span>Password Strength</span>
+                                    <span id="strength-text" class="strength-text">Weak</span>
+                                </div>
+                                <div class="strength-meter-bar">
+                                    <div id="strength-fill" class="strength-fill weak"></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="confirm-password">Confirm New Password</label>
+                            <div class="password-input-wrapper">
+                                <input type="password" id="confirm-password" required placeholder="Confirm new password">
+                                <button type="button" class="password-toggle-btn" onclick="togglePasswordVisibility('confirm-password', this)" title="Toggle Visibility" aria-label="Toggle Visibility">
+                                    <svg class="eye-open" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+                                    <svg class="eye-closed" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display: none;"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"></path><line x1="1" y1="1" x2="23" y2="23"></line></svg>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="form-actions">
+                            <button type="submit" class="btn-primary" id="change-pwd-btn">
+                                Change Password
+                            </button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- 4. Display Preferences Card -->
+                <div class="settings-card">
+                    <div class="card-header">
+                        <h3>Display Preferences</h3>
+                        <p>Customize how monetary values appear across your journal.</p>
+                    </div>
+                    <div class="setting-item">
+                        <div class="setting-info">
+                            <label for="currency-select">Currency Display</label>
+                            <p>Select your preferred currency symbol</p>
+                        </div>
+                        <select id="currency-select" class="custom-select" onchange="updateCurrency()">
+                            <option value="USD">USD ($)</option>
+                            <option value="EUR">EUR (€)</option>
+                            <option value="GBP">GBP (£)</option>
+                            <option value="GHS">GHS (₵)</option>
+                            <option value="JPY">JPY (¥)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- 5. Data Management (Danger Zone) -->
+                <div class="settings-card danger-zone">
+                    <div class="card-header">
+                        <h3>Data Management</h3>
+                        <p>Options to reset or clear local storage data.</p>
+                    </div>
+                    <div class="setting-item">
+                        <div class="setting-info">
+                            <label>Reset All Data</label>
+                            <p>Permanently delete all logged trades, diary notes, and local app state</p>
+                        </div>
+                        <button class="btn-danger" onclick="resetAllData()">Reset All Data</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- About Page -->
+        <div id="page-about" class="page">
+            <div class="section-banner about-banner">
+                <div class="banner-content">
+                    <h2>About SparkJournal</h2>
+                    <p>Designed for dedicated traders seeking data-driven discipline, visual tracking, and privacy.</p>
+                </div>
+            </div>
+
+            <div class="about-grid">
+                <div class="about-section">
+                    <h3>What is SparkJournal?</h3>
+                    <p>SparkJournal is a professional trading journal designed to help traders track, analyze, and elevate their trading performance. Inspired by elite institutional platforms, SparkJournal delivers intuitive analytics, equity visualization, and trade logging without complexity or cost.</p>
+                </div>
+
+                <div class="about-section">
+                    <h3>Key Capabilities</h3>
+                    <ul class="feature-list grid-list">
+                        <li><span class="check-badge">✓</span> <span>Comprehensive trade logging (Entry, Exit, Size, Sessions, Strategies)</span></li>
+                        <li><span class="check-badge">✓</span> <span>Interactive calendar with daily & weekly profit breakdowns</span></li>
+                        <li><span class="check-badge">✓</span> <span>Equity curve, session analysis, and strategy win rate charts</span></li>
+                        <li><span class="check-badge">✓</span> <span>CSV & PDF report generation for offline record keeping</span></li>
+                        <li><span class="check-badge">✓</span> <span>Captured Diary screenshot vault for chart setups</span></li>
+                        <li><span class="check-badge">✓</span> <span>100% private - stored locally with optional cloud synchronization</span></li>
+                        <li><span class="check-badge">✓</span> <span>Dark mode interface tailored for trading environments</span></li>
+                    </ul>
+                </div>
+
+                <div class="about-section">
+                    <h3>Privacy & Local Storage</h3>
+                    <p>Your trading data is securely retained in your browser. No sensitive trading financial data is shared with external third parties. Remember to back up your journal regularly via the Reports page.</p>
+                </div>
+
+                <div class="about-section">
+                    <h3>Keyboard Shortcuts</h3>
+                    <div class="shortcuts-table">
+                        <div class="shortcut-row"><kbd>Ctrl / Cmd + J</kbd> <span>Jump to Trading Journal</span></div>
+                        <div class="shortcut-row"><kbd>Ctrl / Cmd + A</kbd> <span>Open Analytics</span></div>
+                        <div class="shortcut-row"><kbd>Ctrl / Cmd + H</kbd> <span>Go to Home</span></div>
+                        <div class="shortcut-row"><kbd>Ctrl / Cmd + E</kbd> <span>Export Trades to CSV</span></div>
+                        <div class="shortcut-row"><kbd>Ctrl / Cmd + /</kbd> <span>Focus Search Bar</span></div>
+                    </div>
+                </div>
+
+                <div class="about-section">
+                    <h3>Contact & Version</h3>
+                    <p>For support, suggestions, or feedback, please contact us:</p>
+                    <p><strong>Email:</strong> support@sparkjournal.app</p>
+                    <p><strong>Version:</strong> 1.2.0 (Premier Edition)</p>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Captured Diary Modals -->
+    <div class="modal-overlay" id="upload-modal-overlay">
+        <div class="modal-content" style="max-width: 600px;">
+            <div class="modal-header">
+                <h3>Add Screenshot</h3>
+                <button class="close-modal" onclick="closeUploadModal()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="upload-screenshot-form">
+                    <div class="upload-zone" id="upload-zone" onclick="document.getElementById('screenshot-file').click()">
+                        <div class="upload-prompt" id="upload-prompt">
+                            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" style="margin-bottom: 1rem; color: var(--primary);">
+                                <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+                                <circle cx="8.5" cy="8.5" r="1.5"></circle>
+                                <polyline points="21 15 16 10 5 21"></polyline>
+                            </svg>
+                            <p>Drag & drop image here or click to browse</p>
+                            <span class="upload-hint">JPG, PNG, WEBP up to 10MB</span>
+                        </div>
+                        <input type="file" id="screenshot-file" accept="image/jpeg, image/png, image/webp" style="display: none;" onchange="handleFileSelect(event)">
+                        <div class="upload-preview" id="upload-preview" style="display: none;">
+                            <img id="preview-img" src="" alt="Preview">
+                            <div class="preview-info" id="preview-info"></div>
+                            <button type="button" class="btn-secondary btn-sm" onclick="removeSelectedFile(event)" style="margin-top: 1rem;">Remove Image</button>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group" style="margin-top: 1.5rem;">
+                        <label for="screenshot-title">Title</label>
+                        <input type="text" id="screenshot-title" placeholder="e.g., React Login Bug" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="screenshot-caption">Caption</label>
+                        <textarea id="screenshot-caption" rows="3" placeholder="Write notes or captions explaining the screenshot..." style="resize: vertical;"></textarea>
+                    </div>
+                    
+
+                    
+                    <div class="form-group">
+                        <label for="screenshot-category">Category</label>
+                        <select id="screenshot-category">
+                            <option value="Other">Other</option>
+                            <option value="School">School</option>
+                            <option value="Programming">Programming</option>
+                            <option value="Work">Work</option>
+                            <option value="Personal">Personal</option>
+                            <option value="Design">Design</option>
+                            <option value="Trading">Trading</option>
+                            <option value="Meetings">Meetings</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-actions" style="margin-top: 2rem;">
+                        <button type="submit" class="btn-primary" id="save-screenshot-btn" style="width: 100%;">Save Entry</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="view-entry-modal-overlay">
+        <div class="modal-content view-entry-modal" style="max-width: 800px; padding: 0;">
+            <div class="modal-header" style="border-bottom: 1px solid var(--border); padding: 1.5rem;">
+                <h3 id="view-entry-title">Entry Title</h3>
+                <button class="close-modal" onclick="closeViewEntryModal()">&times;</button>
+            </div>
+            <div class="modal-body" style="padding: 0;">
+                <div class="view-entry-image-container" style="background: #000; text-align: center; max-height: 60vh; overflow: auto;">
+                    <img id="view-entry-img" src="" alt="Screenshot" style="max-width: 100%; height: auto; display: block; margin: 0 auto;">
+                </div>
+                <div class="view-entry-details" style="padding: 1.5rem;">
+                    <p id="view-entry-caption" style="white-space: pre-wrap; margin-bottom: 1.5rem; color: var(--text-primary);"></p>
+                    <div class="view-entry-meta" style="display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; font-size: 0.875rem;">
+                        <span class="category-badge" id="view-entry-category" style="background: var(--surface-light); padding: 0.25rem 0.75rem; border-radius: 9999px; color: var(--text-secondary);">Category</span>
+                        <div class="date-info" id="view-entry-date" style="color: var(--text-secondary); margin-left: auto;"></div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer view-entry-actions" style="padding: 1.5rem; border-top: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center;">
+                <button class="btn-danger" id="view-entry-delete-btn">Delete</button>
+                <div class="right-actions" style="display: flex; gap: 1rem;">
+                    <button class="btn-secondary" id="view-entry-download-btn">Download</button>
+                    <button class="btn-primary" id="view-entry-favorite-btn">Favorite</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Chart.js deferred — loads after HTML parse, before DOMContentLoaded -->
+    <script defer src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+
+    <!-- jsPDF: lazy-loaded on first export action, not at startup -->
+    <script>
+    window._loadJsPDF = function() {
+        return new Promise(function(resolve) {
+            if (window.jspdf) return resolve(window.jspdf);
+            var s = document.createElement('script');
+            s.src = 'https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js';
+            s.onload = function() { resolve(window.jspdf); };
+            document.head.appendChild(s);
+        });
+    };
+    </script>
+
+    <!-- Cloud backend (Firebase): answers the app's api/*.php calls -->
+    <script src="firebase-api.js?v=2.0.0"></script>
+
+    <!-- Main app: deferred so HTML shell renders immediately -->
+    <script defer src="app.js?v=2.0.0"></script>
+</body>
+
+</html>

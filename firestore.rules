@@ -1,0 +1,35 @@
+rules_version = '2';
+
+// SparkJournal Cloud Firestore rules.
+// Paste these in the Firebase console: Firestore Database > Rules > Publish.
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    // Each account's profile, trades, diary and screenshots live under users/{uid}.
+    // Only that account can read or change them.
+    match /users/{uid} {
+      allow read, write: if signedIn() && request.auth.uid == uid;
+
+      match /{document=**} {
+        allow read, write: if signedIn() && request.auth.uid == uid;
+      }
+    }
+
+    // emailIndex/{sha256 of the lower-case email} -> { uid, username }.
+    // Lets people sign in with their email. Entries can be looked up one at a time
+    // (never listed), and each account can only create its own.
+    match /emailIndex/{emailHash} {
+      allow get: if true;
+      allow create: if signedIn()
+        && request.resource.data.keys().hasOnly(['uid', 'username'])
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.username is string
+        && request.auth.token.email == request.resource.data.username.lower() + '@users.sparkjournal.invalid';
+      allow delete: if signedIn() && resource.data.uid == request.auth.uid;
+    }
+  }
+}
