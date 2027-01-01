@@ -642,12 +642,15 @@ function initializeTradeForm() {
 }
 
 async function addTrade() {
+    // Direction, Lot Size and Positions are hidden from the form:
+    // an edited trade keeps its saved values, a new trade gets the defaults.
+    const existing = editingTradeId ? trades.find(t => String(t.id) === String(editingTradeId)) : null;
     const tradeData = {
         date: document.getElementById('trade-date').value,
         symbol: document.getElementById('trade-symbol').value.toUpperCase(),
-        direction: document.getElementById('trade-direction') ? document.getElementById('trade-direction').value : 'buy',
-        size: document.getElementById('trade-size') ? (parseFloat(document.getElementById('trade-size').value) || 0) : 0,
-        positions: document.getElementById('trade-positions') ? (parseInt(document.getElementById('trade-positions').value) || 1) : 1,
+        direction: existing?.direction ?? 'buy',
+        size: existing?.size ?? 1,
+        positions: existing?.positions ?? 1,
         pnl: parseFloat(document.getElementById('trade-pnl').value) || 0,
         session: document.getElementById('trade-session').value,
         tags: document.getElementById('trade-tags').value,
@@ -736,9 +739,6 @@ function editTrade(id) {
     // Populate form
     document.getElementById('trade-date').value = trade.date;
     document.getElementById('trade-symbol').value = trade.symbol;
-    if (document.getElementById('trade-direction')) document.getElementById('trade-direction').value = trade.direction;
-    if (document.getElementById('trade-size')) document.getElementById('trade-size').value = trade.size;
-    if (document.getElementById('trade-positions')) document.getElementById('trade-positions').value = trade.positions || 1;
     document.getElementById('trade-pnl').value = trade.pnl || 0;
     document.getElementById('trade-session').value = normalizeSession(trade.session) || '';
     document.getElementById('trade-tags').value = trade.tags;
@@ -792,7 +792,7 @@ function renderTrades() {
     if (tradesToRender.length === 0 && trades.length === 0) {
         tbody.innerHTML = `
             <tr class="empty-state">
-                <td colspan="10">
+                <td colspan="6">
                     <div class="empty-message">
                         <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
                             <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path>
@@ -809,7 +809,7 @@ function renderTrades() {
     if (tradesToRender.length === 0 && trades.length > 0) {
         tbody.innerHTML = `
             <tr class="empty-state">
-                <td colspan="10">
+                <td colspan="6">
                     <div class="empty-message">
                         <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
                             <circle cx="11" cy="11" r="8"></circle>
@@ -825,7 +825,6 @@ function renderTrades() {
 
     tbody.innerHTML = tradesToRender.map(trade => {
         const pnlClass = (trade.pnl || 0) >= 0 ? 'pnl-positive' : 'pnl-negative';
-        const directionClass = trade.direction === 'buy' ? 'buy' : 'sell';
         const symbol = getCurrencySymbol();
         const sessionDisplay = formatSessionDisplay(trade.session);
 
@@ -833,8 +832,6 @@ function renderTrades() {
             <tr class="trade-row">
                 <td>${formatDate(trade.date)}</td>
                 <td><strong class="trade-symbol-text">${trade.symbol}</strong></td>
-                <td><span class="trade-direction ${directionClass}">${(trade.direction || 'buy').toUpperCase()}</span></td>
-                <td><span class="trade-size">${(trade.size || 1).toFixed(2)}</span></td>
                 <td><span class="trade-session-badge">${sessionDisplay}</span></td>
                 <td class="${pnlClass}">${formatMoney(trade.pnl || 0)}</td>
                 <td><span class="trade-tag-badge">${trade.tags || '--'}</span></td>
@@ -1627,7 +1624,7 @@ async function exportToPDF() {
     const recentTrades = trades.slice(0, 10);
     recentTrades.forEach((trade) => {
         if (y > 270) { doc.addPage(); y = 20; }
-        doc.text(`${formatDate(trade.date)} | ${trade.symbol} | ${(trade.direction || 'buy').toUpperCase()} | P/L: ${symbol}${trade.pnl.toFixed(2)}`, 20, y);
+        doc.text(`${formatDate(trade.date)} | ${trade.symbol} | P/L: ${symbol}${trade.pnl.toFixed(2)}`, 20, y);
         y += 6;
     });
 
@@ -2365,7 +2362,6 @@ function navigateToTradesByDate(dateStr) {
 
     // Clear existing filters
     document.getElementById('search-trades').value = '';
-    document.getElementById('filter-direction').value = 'all';
     document.getElementById('filter-result').value = 'all';
 
     // Filter trades by date
@@ -2407,7 +2403,6 @@ function navigateToTradesByWeek(weekDates, weekLabel) {
 
     // Clear existing filters
     document.getElementById('search-trades').value = '';
-    document.getElementById('filter-direction').value = 'all';
     document.getElementById('filter-result').value = 'all';
 
     // Filter trades by week dates
@@ -2449,7 +2444,6 @@ function navigateToTradesBySymbol(symbol) {
 
     // Clear existing filters
     document.getElementById('search-trades').value = '';
-    document.getElementById('filter-direction').value = 'all';
     document.getElementById('filter-result').value = 'all';
 
     // Get trades for current calendar month and filter by symbol

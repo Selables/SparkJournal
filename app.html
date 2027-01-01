@@ -364,6 +364,7 @@
                             <label for="trade-symbol">Symbol / Pair</label>
                             <input type="text" id="trade-symbol" placeholder="e.g., EURUSD, AAPL" required>
                         </div>
+                        <!-- Hidden: Direction, Lot Size, Positions
                         <div class="form-group">
                             <label for="trade-direction">Direction</label>
                             <select id="trade-direction" required>
@@ -379,6 +380,7 @@
                             <label for="trade-positions">Positions</label>
                             <input type="number" id="trade-positions" step="1" placeholder="1" value="1" min="1">
                         </div>
+                        -->
                         <div class="form-group">
                             <label for="trade-pnl">Total P/L</label>
                             <input type="number" id="trade-pnl" step="0.01" placeholder="0.00">
@@ -426,8 +428,7 @@
                             <tr>
                                 <th>Date</th>
                                 <th>Symbol</th>
-                                <th>Direction</th>
-                                <th>Lot Size</th>
+                                <!-- Hidden: <th>Direction</th> <th>Lot Size</th> -->
                                 <th>Session</th>
                                 <th>P/L</th>
                                 <th>Strategy</th>
@@ -436,7 +437,7 @@
                         </thead>
                         <tbody id="trades-tbody">
                             <tr class="empty-state">
-                                <td colspan="8">
+                                <td colspan="6">
                                     <div class="empty-message">
                                         <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
                                             <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path>
@@ -1412,7 +1413,7 @@
     <script src="firebase-api.js?v=2.0.0"></script>
 
     <!-- Main app: deferred so HTML shell renders immediately -->
-    <script defer src="app.js?v=2.0.0"></script>
+    <script defer src="app.js?v=2.0.1"></script>
 </body>
 
 </html>
